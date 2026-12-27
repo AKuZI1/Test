@@ -39,7 +39,8 @@ body {
         linear-gradient(135deg, #09070e, #1b1024 55%, #09070e);
 }
 
-/* Декоративные лепестки */
+/* ЛЕПЕСТКИ */
+
 #petals {
     position: fixed;
     inset: 0;
@@ -54,12 +55,14 @@ body {
     width: var(--size);
     height: calc(var(--size) * .68);
     border-radius: 80% 10% 75% 15%;
+
     background: linear-gradient(
         135deg,
         #ffb0d0,
         #f42b79 55%,
         #8c164f
     );
+
     opacity: var(--opacity);
     filter: drop-shadow(0 0 7px rgba(255, 40, 125, .35));
     transform: rotate(var(--angle));
@@ -71,6 +74,7 @@ body {
     from {
         transform: translate3d(0, 0, 0) rotate(var(--angle));
     }
+
     to {
         transform: translate3d(12px, -17px, 0) rotate(calc(var(--angle) + 35deg));
     }
@@ -95,6 +99,8 @@ main {
     z-index: 2;
     width: min(100%, 560px);
 }
+
+/* КАРТОЧКИ */
 
 .card {
     position: relative;
@@ -168,6 +174,8 @@ h1 {
     line-height: 1.8;
 }
 
+/* КНОПКИ */
+
 button {
     font-family: inherit;
     cursor: pointer;
@@ -215,7 +223,7 @@ button {
     letter-spacing: .04em;
 }
 
-/* Вопросы */
+/* ВОПРОСЫ */
 
 .quiz-card {
     text-align: left;
@@ -306,7 +314,7 @@ button {
     color: #ff9dc6;
 }
 
-/* Финал */
+/* ФИНАЛ */
 
 .final-card {
     text-align: center;
@@ -317,7 +325,6 @@ button {
     padding: 25px 19px;
     border: 1px solid rgba(255, 130, 185, .3);
     border-radius: 17px;
-
     background: rgba(255, 90, 160, .07);
 
     color: #ffd9e9;
@@ -343,6 +350,7 @@ button {
         opacity: 0;
         transform: translateY(17px) scale(.98);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -385,9 +393,14 @@ button {
 <main>
 
 <!-- СТАРТОВЫЙ ЭКРАН -->
+
 <section class="card" id="start">
+
     <div class="rose">🌹</div>
-    <div class="eyebrow">A LITTLE CHEMISTRY</div>
+
+    <div class="eyebrow">
+        A LITTLE CHEMISTRY
+    </div>
 
     <h1>Немного любопытства...</h1>
 
@@ -405,9 +418,11 @@ button {
     <div class="footer">
         Всего пара минут твоего времени
     </div>
+
 </section>
 
-<!-- ВОПРОСЫ -->
+<!-- ЭКРАН ВОПРОСОВ -->
+
 <section class="card quiz-card hidden" id="quiz">
 
     <div class="qnum" id="qnum"></div>
@@ -422,6 +437,7 @@ button {
     </div>
 
     <div class="navigation">
+
         <button class="primary" id="next" disabled>
             Дальше
         </button>
@@ -429,15 +445,20 @@ button {
         <button class="back" id="back">
             ← Назад
         </button>
+
     </div>
 
 </section>
 
-<!-- ФИНАЛ -->
+<!-- ФИНАЛЬНЫЙ ЭКРАН -->
+
 <section class="card final-card hidden" id="done">
 
     <div class="rose">💗</div>
-    <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
+
+    <div class="eyebrow">
+        ТЕСТ ЗАВЕРШЁН
+    </div>
 
     <h1>Спасибо за ответы!</h1>
 
@@ -462,6 +483,7 @@ button {
 const petalsContainer = document.getElementById("petals");
 
 for (let i = 0; i < 85; i++) {
+
     const petal = document.createElement("span");
     petal.className = "petal";
 
@@ -484,13 +506,34 @@ for (let i = 0; i < 85; i++) {
 
     petal.style.left = x + "%";
     petal.style.top = y + "%";
-    petal.style.setProperty("--size", (7 + Math.random() * 17) + "px");
-    petal.style.setProperty("--opacity", .25 + Math.random() * .55);
-    petal.style.setProperty("--angle", Math.random() * 360 + "deg");
-    petal.style.setProperty("--duration", (4 + Math.random() * 7) + "s");
-    petal.style.setProperty("--delay", (Math.random() * -8) + "s");
+
+    petal.style.setProperty(
+        "--size",
+        (7 + Math.random() * 17) + "px"
+    );
+
+    petal.style.setProperty(
+        "--opacity",
+        .25 + Math.random() * .55
+    );
+
+    petal.style.setProperty(
+        "--angle",
+        Math.random() * 360 + "deg"
+    );
+
+    petal.style.setProperty(
+        "--duration",
+        (4 + Math.random() * 7) + "s"
+    );
+
+    petal.style.setProperty(
+        "--delay",
+        (Math.random() * -8) + "s"
+    );
 
     petalsContainer.appendChild(petal);
+
 }
 
 /* ВОПРОСЫ */
@@ -582,7 +625,9 @@ function showQuestion() {
     const [question, options] = questions[index];
 
     $("questionArea").style.animation = "none";
+
     void $("questionArea").offsetWidth;
+
     $("questionArea").style.animation = "appear .35s ease";
 
     $("qnum").textContent =
@@ -592,6 +637,7 @@ function showQuestion() {
         `${(index + 1) / questions.length * 100}%`;
 
     $("question").textContent = question;
+
     $("options").innerHTML = "";
 
     options.forEach((option, i) => {
@@ -604,8 +650,11 @@ function showQuestion() {
         button.textContent = option;
 
         button.onclick = () => {
+
             answers[index] = i;
+
             showQuestion();
+
         };
 
         $("options").appendChild(button);
@@ -624,7 +673,7 @@ function showQuestion() {
 
 }
 
-/* ОТПРАВКА В GOOGLE ТАБЛИЦЫ */
+/* ОТПРАВКА ОТВЕТОВ В GOOGLE ТАБЛИЦЫ */
 
 async function submitAnswers() {
 
@@ -633,9 +682,15 @@ async function submitAnswers() {
     submitted = true;
 
     const payload = {
-        answers: questions.map(([question, options], i) =>
-            `${question} — ${options[answers[i]]}`
-        )
+
+        answers: questions.map(([question, options], i) => ({
+
+            question: question,
+
+            answer: options[answers[i]]
+
+        }))
+
     };
 
     try {
@@ -645,14 +700,17 @@ async function submitAnswers() {
             {
                 method: "POST",
                 mode: "no-cors",
+
                 headers: {
                     "Content-Type": "text/plain;charset=utf-8"
                 },
+
                 body: JSON.stringify(payload)
             }
         );
 
-        $("status").textContent = "Спасибо за ответы! 💗";
+        $("status").textContent =
+            "Спасибо за ответы! 💗";
 
     } catch (error) {
 
@@ -670,6 +728,7 @@ async function submitAnswers() {
 $("begin").onclick = () => {
 
     $("start").classList.add("hidden");
+
     $("quiz").classList.remove("hidden");
 
     showQuestion();
@@ -683,11 +742,13 @@ $("next").onclick = () => {
     if (index < questions.length - 1) {
 
         index++;
+
         showQuestion();
 
     } else {
 
         $("quiz").classList.add("hidden");
+
         $("done").classList.remove("hidden");
 
         submitAnswers();
@@ -699,8 +760,11 @@ $("next").onclick = () => {
 $("back").onclick = () => {
 
     if (index > 0) {
+
         index--;
+
         showQuestion();
+
     }
 
 };
