@@ -1,87 +1,583 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#21182d">
-<title>Насколько мы совместимы?</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160f20">
+<title>A little chemistry ❤️</title>
+
 <style>
-:root{--bg:#171321;--card:#241d31;--muted:#c9bdd4;--pink:#ffb7d5;--pink2:#f47eae;--line:#493a56}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,#49304e 0,#21182d 36%,#15111d 100%);color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-main{width:min(100%,560px)}.card{background:rgba(36,29,49,.96);border:1px solid #59445f;border-radius:26px;padding:26px;box-shadow:0 24px 80px #09060d88}
-.top{text-align:center}.spark{font-size:38px}.eyebrow{color:var(--pink);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-h1{font-size:clamp(27px,6vw,38px);line-height:1.12;margin:10px 0;color:#ffe4ef}p{color:var(--muted)}.intro{max-width:390px;margin:12px auto 22px}
-button{font:inherit;cursor:pointer}.primary{border:0;border-radius:15px;padding:14px 20px;background:linear-gradient(135deg,#ffb7d5,#f47eae);color:#321c2c;font-weight:800;width:100%;margin-top:16px}
-.option{display:block;width:100%;text-align:left;background:#30263e;border:1px solid var(--line);color:#fff;padding:14px 15px;border-radius:14px;margin:10px 0;transition:.18s}
-.option:hover{border-color:var(--pink);transform:translateY(-1px)}.option.selected{background:#53364e;border-color:var(--pink);box-shadow:0 0 0 2px #ffb7d533}
-.progress{height:6px;background:#44364f;border-radius:9px;overflow:hidden;margin:18px 0 24px}.bar{height:100%;background:linear-gradient(90deg,#ffb7d5,#f47eae);width:0;transition:.25s}
-.qnum{color:var(--pink);font-size:13px;font-weight:700}.question{font-size:23px;line-height:1.25;margin:9px 0 18px}
-.small{font-size:12px;color:#b9aabe}.result{background:#30263e;border:1px solid var(--line);padding:17px;border-radius:16px;margin:18px 0}
-.hidden{display:none!important}.heart{color:#ffb7d5}.footer{text-align:center;margin-top:16px;color:#a99bb4;font-size:12px}
-.back{background:none;border:0;color:var(--muted);padding:8px 0}
+:root {
+    --bg: #130e1b;
+    --card: rgba(37, 26, 48, 0.82);
+    --pink: #ff9ecb;
+    --pink-light: #ffd2e6;
+    --purple: #a879dc;
+    --text: #fff7fc;
+    --muted: #c5b5ce;
+    --border: rgba(255, 190, 225, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 15% 15%, #512c5d 0%, transparent 38%),
+        radial-gradient(ellipse at 85% 85%, #43234d 0%, transparent 38%),
+        linear-gradient(135deg, #130e1b, #211329 55%, #100c17);
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .25;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background: #d65baf;
+    top: -100px;
+    right: -80px;
+}
+
+body::after {
+    background: #8755d5;
+    bottom: -100px;
+    left: -80px;
+}
+
+main {
+    width: min(100%, 540px);
+}
+
+.card {
+    padding: 34px 30px;
+    border-radius: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, .38),
+        inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    animation: appear .55s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.top {
+    text-align: center;
+}
+
+.spark {
+    font-size: 46px;
+    margin-bottom: 14px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.eyebrow {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(29px, 7vw, 39px);
+    line-height: 1.15;
+    margin: 15px 0;
+    color: var(--pink-light);
+    letter-spacing: -.8px;
+}
+
+p {
+    color: var(--muted);
+}
+
+.intro {
+    max-width: 410px;
+    margin: 16px auto 24px;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.primary {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-top: 18px;
+    color: #35172f;
+    background: linear-gradient(115deg, #ffc0df, #e88bc9 55%, #b98be8);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(224, 120, 190, .22);
+    transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+
+.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(224, 120, 190, .35);
+}
+
+.primary:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.footer {
+    color: #9e8ca9;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+.qnum {
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+.progress {
+    height: 6px;
+    background: rgba(255,255,255,.09);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 17px 0 30px;
+}
+
+.bar {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #f8a7d2, #b78be9);
+    box-shadow: 0 0 14px rgba(235, 143, 206, .55);
+    transition: width .4s ease;
+}
+
+.question {
+    font-size: clamp(21px, 5vw, 25px);
+    font-weight: 750;
+    line-height: 1.35;
+    margin: 0 0 24px;
+    color: #fff2fa;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 16px 17px;
+    margin: 11px 0;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.09);
+    background: rgba(255,255,255,.045);
+    color: #f9edf8;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.option:hover {
+    background: rgba(211, 140, 211, .13);
+    border-color: rgba(255, 174, 218, .55);
+    transform: translateY(-2px);
+}
+
+.option.selected {
+    background: linear-gradient(
+        110deg,
+        rgba(221, 130, 190, .22),
+        rgba(151, 110, 211, .19)
+    );
+    border-color: var(--pink);
+    box-shadow: 0 0 0 2px rgba(255, 158, 203, .12);
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.back {
+    border: 0;
+    background: transparent;
+    color: #c5b5ce;
+    padding: 12px;
+    font: inherit;
+    cursor: pointer;
+    transition: color .2s;
+}
+
+.back:hover {
+    color: var(--pink);
+}
+
+.small {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b7a4c1;
+}
+
+.result {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, .045);
+    padding: 20px;
+    border-radius: 18px;
+    margin: 25px 0 18px;
+    color: var(--pink-light);
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.heart {
+    color: var(--pink);
+}
+
+#status {
+    min-height: 20px;
+}
+
+.question-area {
+    animation: slideIn .35s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px;
+    }
+
+    .card {
+        padding: 27px 21px;
+        border-radius: 23px;
+    }
+
+    .option {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
 </style>
 </head>
+
 <body>
 <main>
+
+<!-- СТАРТОВЫЙ ЭКРАН -->
 <section class="card top" id="start">
- <div class="spark">💌</div><div class="eyebrow">небольшое расследование</div>
- <h1>Насколько мы с тобой совместимы?</h1>
- <p class="intro">7 вопросов, немного юмора и один любопытный результат. Здесь нет правильных ответов. После завершения твои ответы автоматически отправятся автору теста — выбирай то, что ближе тебе 😊</p>
- <button class="primary" id="begin">Начать тест</button>
- <div class="footer">Займёт всего пару минут</div>
+    <div class="spark">💌</div>
+    <div class="eyebrow">A LITTLE CHEMISTRY</div>
+
+    <h1>Немного любопытства...</h1>
+
+    <p class="intro">
+        7 небольших вопросов, немного флирта
+        и один интересный результат.
+        Здесь нет правильных или неправильных ответов —
+        просто выбирай то, что тебе ближе. ❤️
+        <br><br>
+        После завершения твои ответы автоматически
+        отправятся автору этого теста.
+    </p>
+
+    <button class="primary" id="begin">
+        Начать тест ✨
+    </button>
+
+    <div class="footer">
+        Всего пара минут твоего времени
+    </div>
 </section>
+
+<!-- ЭКРАН ВОПРОСОВ -->
 <section class="card hidden" id="quiz">
- <div class="qnum" id="qnum"></div><div class="progress"><div class="bar" id="bar"></div></div>
- <div class="question" id="question"></div><div id="options"></div>
- <button class="primary" id="next" disabled>Дальше</button>
- <button class="back" id="back">← Назад</button>
+    <div class="question-area" id="questionArea">
+        <div class="qnum" id="qnum"></div>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <div class="question" id="question"></div>
+
+        <div id="options"></div>
+    </div>
+
+    <div class="navigation">
+        <button class="primary" id="next" disabled>
+            Дальше
+        </button>
+
+        <button class="back" id="back">
+            ← Назад
+        </button>
+    </div>
 </section>
+
+<!-- ФИНАЛЬНЫЙ ЭКРАН -->
 <section class="card top hidden" id="done">
- <div class="spark">✨</div><div class="eyebrow">расследование завершено</div>
- <h1>Есть подозрение на совместимость!</h1>
- <p class="intro">Но результаты теста не могут заменить личную встречу. Некоторые вещи интереснее проверять вживую 😉</p>
- <div class="result"><strong class="heart">Предлагаю проверить это за чашечкой кофе ☕</strong></div>
- <p class="small" id="status">Отправляем твои ответы…</p>
+    <div class="spark">✨</div>
+    <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
+
+    <h1>Спасибо за ответы!</h1>
+
+    <div class="result">
+        <strong class="heart">
+            Иногда самые приятные знакомства начинаются с простого любопытства. ❤️
+        </strong>
+    </div>
+
+    <p class="small" id="status">
+        Отправляем твои ответы…
+    </p>
 </section>
+
 </main>
+
 <script>
-const questions=[
-["Представь, что у тебя неожиданно освободился целый день. Что выберешь?",["Устрою себе день полного безделья.","Спонтанно куда-нибудь отправлюсь.","Найду себе приключения на голову 😂","Проведу время с близкими людьми."]],
-["Как ты обычно реагируешь на человека, который постоянно тебя подкалывает?",["Подкалываю в ответ, естественно.","Делаю вид, что обиделась 😂","Если шутки хорошие, то почему бы и нет.","Сначала проверю, насколько он смелый."]],
-["Тебе предлагают выбрать одно небольшое приключение. Что выберешь?",["Ночная прогулка по городу.","Спонтанная поездка в незнакомое место.","Посиделки с интересными людьми.","Что-нибудь неожиданное, главное — не скучное."]],
-["Как думаешь, что опаснее?",["Человек, который слишком много обещает.","Человек, который слишком красиво говорит.","Человек, который умеет читать мысли.","Человек, который запоминает абсолютно всё 😂"]],
-["Если человек тебе интересен, как это обычно заметно?",["Сама начинаю чаще писать.","Могу немного подкалывать.","Становлюсь более открытой.","Никак, пусть сам догадывается 😂"]],
-["Как думаешь, что важнее всего при знакомстве?",["Чувство юмора.","Искренность и честность.","Умение поддержать разговор.","Чтобы рядом с человеком было комфортно."]],
-["Допустим, тест показал, что мы неплохо ладим. Что будем делать?",["Нужно провести дополнительную проверку 😂","Можно продолжить знакомство.","Предлагаю не останавливаться на переписке.","А ты сам что предлагаешь? 😉"]]
+const questions = [
+
+[
+"Что для тебя может стать началом чего-то интересного?",
+[
+"Неожиданное знакомство.",
+"Случайный взгляд и улыбка.",
+"Необычный разговор.",
+"Когда человек неожиданно оказывается совсем не таким, каким казался."
+]
+],
+
+[
+"Какой небольшой жест способен тебя покорить?",
+[
+"Неожиданный букет цветов 🌷",
+"Искренний комплимент.",
+"Когда помнят даже мелочи, о которых я рассказывала.",
+"Когда человек старается поднять мне настроение."
+]
+],
+
+[
+"Представь, что тебе предлагают провести вечер без каких-либо планов. Что выберешь?",
+[
+"Долгая прогулка и интересные разговоры.",
+"Уютное кафе и что-нибудь вкусное.",
+"Поехать куда-нибудь без конкретной цели.",
+"Главное — хорошая компания 😉"
+]
+],
+
+[
+"Что ты больше ценишь в общении с человеком?",
+[
+"Когда можно смеяться над любой ерундой.",
+"Когда можно говорить обо всём на свете.",
+"Когда не нужно притворяться кем-то другим.",
+"Когда даже молчать вместе комфортно."
+]
+],
+
+[
+"Допустим, человек решил тебя приятно удивить. Что сработает лучше всего?",
+[
+"Неожиданный подарок.",
+"Красивое свидание.",
+"Спонтанное приглашение куда-нибудь.",
+"Что-то простое, но сделанное от души."
+]
+],
+
+[
+"Как ты понимаешь, что между двумя людьми есть взаимная симпатия?",
+[
+"Даже обычный разговор становится интереснее.",
+"Постоянно хочется улыбаться рядом с человеком.",
+"Время вместе пролетает незаметно.",
+"Не хочется, чтобы встреча заканчивалась. ❤️"
+]
+],
+
+[
+"Представь, что сегодняшняя встреча пройдёт идеально. Что дальше?",
+[
+"Нужно обязательно повторить 😉",
+"Можно начинать планировать третью встречу.",
+"Пусть он сам придумает, чем меня удивить.",
+"Кажется, это начало чего-то интересного ❤️"
+]
+]
+
 ];
-let index=0,answers=Array(questions.length).fill(null);
-const $=id=>document.getElementById(id);
-function showQuestion(){
- const [q,opts]=questions[index];$("qnum").textContent=`ВОПРОС ${index+1} ИЗ ${questions.length}`;
- $("bar").style.width=`${(index+1)/questions.length*100}%`;$("question").textContent=q;$("options").innerHTML="";
- opts.forEach((v,i)=>{const b=document.createElement("button");b.className="option"+(answers[index]===i?" selected":"");b.textContent=v;b.onclick=()=>{answers[index]=i;showQuestion()};$("options").appendChild(b)});
- $("next").disabled=answers[index]===null;$("next").textContent=index===questions.length-1?"Узнать результат":"Дальше";
- $("back").style.visibility=index===0?"hidden":"visible";
+
+let index = 0;
+let answers = Array(questions.length).fill(null);
+let submitted = false;
+
+const $ = id => document.getElementById(id);
+
+function showQuestion() {
+    const [question, options] = questions[index];
+
+    $("questionArea").style.animation = "none";
+    void $("questionArea").offsetWidth;
+    $("questionArea").style.animation = "";
+
+    $("qnum").textContent =
+        `ВОПРОС ${index + 1} ИЗ ${questions.length}`;
+
+    $("bar").style.width =
+        `${(index + 1) / questions.length * 100}%`;
+
+    $("question").textContent = question;
+    $("options").innerHTML = "";
+
+    options.forEach((option, i) => {
+        const button = document.createElement("button");
+
+        button.className =
+            "option" + (answers[index] === i ? " selected" : "");
+
+        button.textContent = option;
+
+        button.onclick = () => {
+            answers[index] = i;
+            showQuestion();
+        };
+
+        $("options").appendChild(button);
+    });
+
+    $("next").disabled = answers[index] === null;
+
+    $("next").textContent =
+        index === questions.length - 1
+        ? "Завершить тест ❤️"
+        : "Дальше";
+
+    $("back").style.visibility =
+        index === 0 ? "hidden" : "visible";
 }
-function resultText(){return "Мои ответы в тесте «Насколько мы с тобой совместимы?»\n\n"+questions.map(([q,o],i)=>`${i+1}. ${q}\n${o[answers[i]]}`).join("\n\n")+"\n\n✨ Тест завершён!";}
-let submitted=false;
-async function submitAnswers(){
- if(submitted)return;
- submitted=true;
- $("status").textContent="Отправляем твои ответы…";
- const payload={answers:questions.map(([q,opts],i)=>`${q} — ${opts[answers[i]]}`)};
- try{
-   await fetch("https://script.google.com/macros/s/AKfycbzoeFMyolV6nWJp-oKbRqAgv_8QiNBZFFoRDq8K-A4Gv-DwAlxovoy4QKVzFHsXWDsuUw/exec",{
-     method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)
-   });
-   $("status").textContent="Спасибо за ответы! 💗";
- }catch(error){
-   submitted=false;
-   $("status").textContent="Не удалось отправить ответы. Проверь подключение к интернету и попробуй обновить страницу.";
- }
+
+async function submitAnswers() {
+    if (submitted) return;
+
+    submitted = true;
+
+    $("status").textContent = "Отправляем твои ответы…";
+
+    const payload = {
+        answers: questions.map(([question, options], i) =>
+            `${question} — ${options[answers[i]]}`
+        )
+    };
+
+    try {
+        await fetch(
+            "https://script.google.com/macros/s/AKfycbzoeFMyolV6nWJp-oKbRqAgv_8QiNBZFFoRDq8K-A4Gv-DwAlxovoy4QKVzFHsXWDsuUw/exec",
+            {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        $("status").textContent = "Спасибо за ответы! 💗";
+
+    } catch (error) {
+        submitted = false;
+
+        $("status").textContent =
+            "Не удалось отправить ответы. Проверь подключение к интернету.";
+    }
 }
-$("begin").onclick=()=>{$("start").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion()};
-$("next").onclick=()=>{if(index<questions.length-1){index++;showQuestion()}else{$("quiz").classList.add("hidden");$("done").classList.remove("hidden");submitAnswers()}};
-$("back").onclick=()=>{if(index>0){index--;showQuestion()}};
+
+$("begin").onclick = () => {
+    $("start").classList.add("hidden");
+    $("quiz").classList.remove("hidden");
+    showQuestion();
+};
+
+$("next").onclick = () => {
+    if (answers[index] === null) return;
+
+    if (index < questions.length - 1) {
+        index++;
+        showQuestion();
+    } else {
+        $("quiz").classList.add("hidden");
+        $("done").classList.remove("hidden");
+        submitAnswers();
+    }
+};
+
+$("back").onclick = () => {
+    if (index > 0) {
+        index--;
+        showQuestion();
+    }
+};
 </script>
-</body></html>
+
+</body>
+</html>
