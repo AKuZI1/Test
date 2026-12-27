@@ -4,19 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160f20">
+<meta name="theme-color" content="#100914">
 <title>A little chemistry ❤️</title>
 
 <style>
 :root {
-    --bg: #130e1b;
-    --card: rgba(37, 26, 48, 0.82);
-    --pink: #ff9ecb;
-    --pink-light: #ffd2e6;
-    --purple: #a879dc;
-    --text: #fff7fc;
-    --muted: #c5b5ce;
-    --border: rgba(255, 190, 225, 0.18);
+    --pink: #ff4d91;
+    --light-pink: #ffb1d0;
+    --purple: #a76acb;
+    --text: #fff3fa;
+    --muted: #c8b4c9;
 }
 
 * {
@@ -26,120 +23,184 @@
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 22px;
+    padding: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: var(--text);
-    background:
-        radial-gradient(ellipse at 15% 15%, #512c5d 0%, transparent 38%),
-        radial-gradient(ellipse at 85% 85%, #43234d 0%, transparent 38%),
-        linear-gradient(135deg, #130e1b, #211329 55%, #100c17);
     overflow-x: hidden;
+    position: relative;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(ellipse at 50% 30%, #47203f 0%, transparent 48%),
+        radial-gradient(ellipse at 10% 50%, #30152f 0%, transparent 45%),
+        radial-gradient(ellipse at 90% 50%, #32132f 0%, transparent 45%),
+        linear-gradient(135deg, #09070e, #1b1024 55%, #09070e);
 }
 
-body::before,
-body::after {
-    content: "";
+/* Декоративные лепестки */
+#petals {
     position: fixed;
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: .25;
+    inset: 0;
+    overflow: hidden;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
 }
 
-body::before {
-    background: #d65baf;
-    top: -100px;
-    right: -80px;
+.petal {
+    position: absolute;
+    display: block;
+    width: var(--size);
+    height: calc(var(--size) * .68);
+    border-radius: 80% 10% 75% 15%;
+    background: linear-gradient(
+        135deg,
+        #ffb0d0,
+        #f42b79 55%,
+        #8c164f
+    );
+    opacity: var(--opacity);
+    filter: drop-shadow(0 0 7px rgba(255, 40, 125, .35));
+    transform: rotate(var(--angle));
+    animation: drift var(--duration) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
 }
 
-body::after {
-    background: #8755d5;
-    bottom: -100px;
-    left: -80px;
+@keyframes drift {
+    from {
+        transform: translate3d(0, 0, 0) rotate(var(--angle));
+    }
+    to {
+        transform: translate3d(12px, -17px, 0) rotate(calc(var(--angle) + 35deg));
+    }
+}
+
+#glow {
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(183, 42, 116, .13);
+    filter: blur(100px);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
 }
 
 main {
-    width: min(100%, 540px);
+    position: relative;
+    z-index: 2;
+    width: min(100%, 560px);
 }
 
 .card {
-    padding: 34px 30px;
-    border-radius: 28px;
-    background: var(--card);
-    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    padding: 38px 34px;
+    border-radius: 27px;
+    text-align: center;
+
+    background: rgba(17, 12, 24, .76);
+    border: 1px solid rgba(255, 153, 202, .25);
+
     box-shadow:
-        0 25px 80px rgba(0, 0, 0, .38),
-        inset 0 1px 0 rgba(255,255,255,.06);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    animation: appear .55s ease;
+        0 0 50px rgba(210, 45, 130, .10),
+        0 25px 90px rgba(0, 0, 0, .55),
+        inset 0 0 35px rgba(255, 160, 205, .025);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    animation: appear .7s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 166, 207, .7),
+        transparent
+    );
 }
 
 .hidden {
     display: none !important;
 }
 
-.top {
-    text-align: center;
-}
-
-.spark {
+.rose {
     font-size: 46px;
-    margin-bottom: 14px;
-    animation: float 3s ease-in-out infinite;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 16px rgba(255, 65, 140, .5));
 }
 
 .eyebrow {
-    color: var(--pink);
+    color: #ff8cbb;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: .22em;
+    letter-spacing: .28em;
     text-transform: uppercase;
 }
 
 h1 {
-    font-size: clamp(29px, 7vw, 39px);
+    color: #ffe3f0;
+    font-size: clamp(29px, 7vw, 40px);
     line-height: 1.15;
-    margin: 15px 0;
-    color: var(--pink-light);
+    margin: 18px 0;
+    font-weight: 750;
     letter-spacing: -.8px;
-}
-
-p {
-    color: var(--muted);
+    text-shadow: 0 0 25px rgba(255, 117, 180, .17);
 }
 
 .intro {
     max-width: 410px;
-    margin: 16px auto 24px;
-    line-height: 1.7;
+    margin: 18px auto 28px;
+    color: var(--muted);
     font-size: 15px;
+    line-height: 1.8;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
 
 .primary {
     width: 100%;
-    border: 0;
-    border-radius: 16px;
-    padding: 16px 20px;
-    margin-top: 18px;
-    color: #35172f;
-    background: linear-gradient(115deg, #ffc0df, #e88bc9 55%, #b98be8);
+    padding: 17px 22px;
+    margin-top: 20px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 14px;
+
+    color: #310f27;
     font-size: 15px;
     font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 8px 28px rgba(224, 120, 190, .22);
-    transition: transform .2s, box-shadow .2s, opacity .2s;
+
+    background: linear-gradient(
+        110deg,
+        #ffb0d1,
+        #fa6fae 55%,
+        #c78be5
+    );
+
+    box-shadow:
+        0 0 22px rgba(255, 70, 145, .22),
+        0 8px 25px rgba(0, 0, 0, .25);
+
+    transition: .25s ease;
 }
 
 .primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(224, 120, 190, .35);
+    transform: translateY(-3px);
+    box-shadow: 0 0 32px rgba(255, 70, 145, .4);
 }
 
 .primary:disabled {
@@ -148,74 +209,83 @@ p {
 }
 
 .footer {
-    color: #9e8ca9;
+    color: #9e8ba5;
     font-size: 12px;
-    margin-top: 22px;
+    margin-top: 24px;
+    letter-spacing: .04em;
+}
+
+/* Вопросы */
+
+.quiz-card {
+    text-align: left;
 }
 
 .qnum {
-    color: var(--pink);
-    font-size: 12px;
+    color: #ff8cbb;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: .16em;
+    letter-spacing: .2em;
+    text-align: center;
 }
 
 .progress {
-    height: 6px;
-    background: rgba(255,255,255,.09);
-    border-radius: 20px;
+    width: 100%;
+    height: 4px;
+    margin: 18px 0 32px;
+    background: rgba(255, 255, 255, .09);
+    border-radius: 10px;
     overflow: hidden;
-    margin: 17px 0 30px;
 }
 
 .bar {
-    height: 100%;
     width: 0;
-    border-radius: 20px;
-    background: linear-gradient(90deg, #f8a7d2, #b78be9);
-    box-shadow: 0 0 14px rgba(235, 143, 206, .55);
+    height: 100%;
+    background: linear-gradient(90deg, #ff4d91, #e6a1e9);
+    box-shadow: 0 0 12px #ff4d91;
     transition: width .4s ease;
 }
 
 .question {
-    font-size: clamp(21px, 5vw, 25px);
+    color: #fff0f8;
+    font-size: clamp(21px, 5vw, 26px);
     font-weight: 750;
-    line-height: 1.35;
+    line-height: 1.4;
     margin: 0 0 24px;
-    color: #fff2fa;
 }
 
 .option {
     display: block;
     width: 100%;
+    padding: 16px 18px;
+    margin: 12px 0;
     text-align: left;
-    padding: 16px 17px;
-    margin: 11px 0;
-    border-radius: 16px;
-    border: 1px solid rgba(255,255,255,.09);
-    background: rgba(255,255,255,.045);
-    color: #f9edf8;
-    font: inherit;
+
+    border: 1px solid rgba(255, 175, 215, .13);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .045);
+
+    color: #f9eaf4;
     font-size: 14px;
-    line-height: 1.5;
-    cursor: pointer;
+    line-height: 1.55;
+
     transition: .22s ease;
 }
 
 .option:hover {
-    background: rgba(211, 140, 211, .13);
-    border-color: rgba(255, 174, 218, .55);
-    transform: translateY(-2px);
+    border-color: rgba(255, 125, 183, .65);
+    background: rgba(255, 93, 159, .10);
+    transform: translateX(3px);
 }
 
 .option.selected {
+    border-color: #ff8cbb;
     background: linear-gradient(
-        110deg,
-        rgba(221, 130, 190, .22),
-        rgba(151, 110, 211, .19)
+        100deg,
+        rgba(255, 72, 143, .20),
+        rgba(157, 83, 171, .18)
     );
-    border-color: var(--pink);
-    box-shadow: 0 0 0 2px rgba(255, 158, 203, .12);
+    box-shadow: 0 0 17px rgba(255, 70, 145, .12);
 }
 
 .navigation {
@@ -225,52 +295,53 @@ p {
 }
 
 .back {
+    padding: 12px;
     border: 0;
     background: transparent;
-    color: #c5b5ce;
-    padding: 12px;
-    font: inherit;
-    cursor: pointer;
-    transition: color .2s;
+    color: #c6adca;
+    font-size: 13px;
 }
 
 .back:hover {
-    color: var(--pink);
+    color: #ff9dc6;
 }
 
-.small {
-    font-size: 12px;
-    line-height: 1.6;
-    color: #b7a4c1;
+/* Финал */
+
+.final-card {
+    text-align: center;
 }
 
-.result {
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, .045);
-    padding: 20px;
-    border-radius: 18px;
-    margin: 25px 0 18px;
-    color: var(--pink-light);
+.final-message {
+    margin: 28px 0;
+    padding: 25px 19px;
+    border: 1px solid rgba(255, 130, 185, .3);
+    border-radius: 17px;
+
+    background: rgba(255, 90, 160, .07);
+
+    color: #ffd9e9;
+    font-size: 19px;
     line-height: 1.7;
-    font-size: 17px;
+
+    box-shadow: 0 0 30px rgba(255, 65, 140, .08);
 }
 
 .heart {
-    color: var(--pink);
+    color: #ff8cbb;
+    text-shadow: 0 0 15px rgba(255, 80, 145, .4);
 }
 
-#status {
-    min-height: 20px;
-}
-
-.question-area {
-    animation: slideIn .35s ease;
+.small {
+    color: #aa96b1;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(14px) scale(.98);
+        transform: translateY(17px) scale(.98);
     }
     to {
         opacity: 1;
@@ -278,52 +349,44 @@ p {
     }
 }
 
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-}
-
-@media (max-width: 480px) {
+@media (max-width: 520px) {
     body {
-        padding: 14px;
+        padding: 15px;
     }
 
     .card {
-        padding: 27px 21px;
-        border-radius: 23px;
+        padding: 29px 21px;
+        border-radius: 21px;
     }
 
     .option {
         padding: 14px;
     }
+
+    .final-message {
+        font-size: 17px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+        animation: none !important;
+        transition: none !important;
     }
 }
 </style>
 </head>
 
 <body>
+
+<div id="petals"></div>
+<div id="glow"></div>
+
 <main>
 
 <!-- СТАРТОВЫЙ ЭКРАН -->
-<section class="card top" id="start">
-    <div class="spark">💌</div>
+<section class="card" id="start">
+    <div class="rose">🌹</div>
     <div class="eyebrow">A LITTLE CHEMISTRY</div>
 
     <h1>Немного любопытства...</h1>
@@ -344,17 +407,17 @@ p {
     </div>
 </section>
 
-<!-- ЭКРАН ВОПРОСОВ -->
-<section class="card hidden" id="quiz">
-    <div class="question-area" id="questionArea">
-        <div class="qnum" id="qnum"></div>
+<!-- ВОПРОСЫ -->
+<section class="card quiz-card hidden" id="quiz">
 
-        <div class="progress">
-            <div class="bar" id="bar"></div>
-        </div>
+    <div class="qnum" id="qnum"></div>
 
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <div id="questionArea">
         <div class="question" id="question"></div>
-
         <div id="options"></div>
     </div>
 
@@ -367,29 +430,71 @@ p {
             ← Назад
         </button>
     </div>
+
 </section>
 
-<!-- ФИНАЛЬНЫЙ ЭКРАН -->
-<section class="card top hidden" id="done">
-    <div class="spark">✨</div>
+<!-- ФИНАЛ -->
+<section class="card final-card hidden" id="done">
+
+    <div class="rose">💗</div>
     <div class="eyebrow">ТЕСТ ЗАВЕРШЁН</div>
 
     <h1>Спасибо за ответы!</h1>
 
-    <div class="result">
-        <strong class="heart">
-            Иногда самые приятные знакомства начинаются с простого любопытства. ❤️
-        </strong>
+    <div class="final-message">
+        Иногда самые приятные знакомства
+        начинаются с простого любопытства.
+        <span class="heart">❤️</span>
     </div>
 
     <p class="small" id="status">
-        Отправляем твои ответы…
+        Спасибо за ответы! 💗
     </p>
+
 </section>
 
 </main>
 
 <script>
+
+/* ДЕКОРАТИВНЫЕ ЛЕПЕСТКИ */
+
+const petalsContainer = document.getElementById("petals");
+
+for (let i = 0; i < 85; i++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+
+    const side = i % 4;
+    let x, y;
+
+    if (side === 0) {
+        x = Math.random() * 100;
+        y = Math.random() * 15;
+    } else if (side === 1) {
+        x = Math.random() * 100;
+        y = 85 + Math.random() * 15;
+    } else if (side === 2) {
+        x = Math.random() * 13;
+        y = Math.random() * 100;
+    } else {
+        x = 87 + Math.random() * 13;
+        y = Math.random() * 100;
+    }
+
+    petal.style.left = x + "%";
+    petal.style.top = y + "%";
+    petal.style.setProperty("--size", (7 + Math.random() * 17) + "px");
+    petal.style.setProperty("--opacity", .25 + Math.random() * .55);
+    petal.style.setProperty("--angle", Math.random() * 360 + "deg");
+    petal.style.setProperty("--duration", (4 + Math.random() * 7) + "s");
+    petal.style.setProperty("--delay", (Math.random() * -8) + "s");
+
+    petalsContainer.appendChild(petal);
+}
+
+/* ВОПРОСЫ */
+
 const questions = [
 
 [
@@ -464,6 +569,8 @@ const questions = [
 
 ];
 
+/* ЛОГИКА ТЕСТА */
+
 let index = 0;
 let answers = Array(questions.length).fill(null);
 let submitted = false;
@@ -471,11 +578,12 @@ let submitted = false;
 const $ = id => document.getElementById(id);
 
 function showQuestion() {
+
     const [question, options] = questions[index];
 
     $("questionArea").style.animation = "none";
     void $("questionArea").offsetWidth;
-    $("questionArea").style.animation = "";
+    $("questionArea").style.animation = "appear .35s ease";
 
     $("qnum").textContent =
         `ВОПРОС ${index + 1} ИЗ ${questions.length}`;
@@ -487,6 +595,7 @@ function showQuestion() {
     $("options").innerHTML = "";
 
     options.forEach((option, i) => {
+
         const button = document.createElement("button");
 
         button.className =
@@ -500,6 +609,7 @@ function showQuestion() {
         };
 
         $("options").appendChild(button);
+
     });
 
     $("next").disabled = answers[index] === null;
@@ -511,14 +621,16 @@ function showQuestion() {
 
     $("back").style.visibility =
         index === 0 ? "hidden" : "visible";
+
 }
 
+/* ОТПРАВКА В GOOGLE ТАБЛИЦЫ */
+
 async function submitAnswers() {
+
     if (submitted) return;
 
     submitted = true;
-
-    $("status").textContent = "Отправляем твои ответы…";
 
     const payload = {
         answers: questions.map(([question, options], i) =>
@@ -527,6 +639,7 @@ async function submitAnswers() {
     };
 
     try {
+
         await fetch(
             "https://script.google.com/macros/s/AKfycbzoeFMyolV6nWJp-oKbRqAgv_8QiNBZFFoRDq8K-A4Gv-DwAlxovoy4QKVzFHsXWDsuUw/exec",
             {
@@ -542,38 +655,56 @@ async function submitAnswers() {
         $("status").textContent = "Спасибо за ответы! 💗";
 
     } catch (error) {
+
         submitted = false;
 
         $("status").textContent =
             "Не удалось отправить ответы. Проверь подключение к интернету.";
+
     }
+
 }
 
+/* КНОПКИ */
+
 $("begin").onclick = () => {
+
     $("start").classList.add("hidden");
     $("quiz").classList.remove("hidden");
+
     showQuestion();
+
 };
 
 $("next").onclick = () => {
+
     if (answers[index] === null) return;
 
     if (index < questions.length - 1) {
+
         index++;
         showQuestion();
+
     } else {
+
         $("quiz").classList.add("hidden");
         $("done").classList.remove("hidden");
+
         submitAnswers();
+
     }
+
 };
 
 $("back").onclick = () => {
+
     if (index > 0) {
         index--;
         showQuestion();
     }
+
 };
+
 </script>
 
 </body>
